@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#F4F3F1}
+  input{font-family:inherit}
+  input::placeholder{color:#AEA9A1}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#dcd8d2;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-thumb:hover{background:#cbc6bf;background-clip:padding-box}
+  @keyframes exFloat{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes exPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.85)}}
+</style>
+</helmet>
+<div ref="{{ rootRef }}" style="height:100vh;display:flex;overflow:hidden;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#262524;background:#F4F3F1">
+
+  <div onClick="{{ closeMenu }}" style="display:var(--bd-disp,none);position:fixed;inset:0;background:rgba(22,20,18,.45);z-index:35"></div>
+
+  <aside style="position:var(--sbpos,relative);top:0;left:0;height:100%;width:264px;flex-shrink:0;transform:translateX(var(--sbx,0));transition:transform .28s cubic-bezier(.4,0,.2,1);z-index:40;background:#fff;border-right:1px solid #EAE7E2;display:flex;flex-direction:column">
+    <div style="padding:24px 22px 16px;display:flex;align-items:flex-start;justify-content:space-between">
+      <div>
+        <img src="assets/exto-logo-transparent.png" alt="exto" style="height:36px;width:auto;display:block;margin-bottom:9px">
+        <div style="font:600 10px/1 'Archivo';letter-spacing:.16em;text-transform:uppercase;color:#A8A29A;padding-left:2px">Portal do Colaborador</div>
+      </div>
+      <div onClick="{{ closeMenu }}" style="display:var(--ham,none);width:34px;height:34px;border-radius:9px;align-items:center;justify-content:center;cursor:pointer;color:#6E6B67" style-hover="background:#F4F2EE">
+        <span style="width:18px;height:18px;display:inline-flex">{{ icons.close }}</span>
+      </div>
+    </div>
+
+    <nav style="flex:1;overflow-y:auto;padding:6px 14px 14px;display:flex;flex-direction:column;gap:3px">
+      <div style="font:600 11px/1 'Archivo';letter-spacing:.13em;text-transform:uppercase;color:#B6B0A7;padding:14px 12px 8px">Menu</div>
+      <sc-for list="{{ navMenu }}" as="n" hint-placeholder-count="1">
+        <div onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;font:500 14px/1 'Hanken Grotesk';background:{{ n.bg }};color:{{ n.fg }};transition:background .15s" style-hover="background:#F4F2EE">
+          <span style="width:19px;height:19px;display:inline-flex;color:{{ n.icColor }}">{{ n.icon }}</span>
+          {{ n.label }}
+        </div>
+      </sc-for>
+      <div style="font:600 11px/1 'Archivo';letter-spacing:.13em;text-transform:uppercase;color:#B6B0A7;padding:18px 12px 8px">Categorias</div>
+      <sc-for list="{{ navCats }}" as="n" hint-placeholder-count="4">
+        <div onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;font:500 14px/1 'Hanken Grotesk';background:{{ n.bg }};color:{{ n.fg }};transition:background .15s" style-hover="background:#F4F2EE">
+          <span style="width:19px;height:19px;display:inline-flex;color:{{ n.icColor }}">{{ n.icon }}</span>
+          {{ n.label }}
+        </div>
+      </sc-for>
+    </nav>
+
+    <div style="padding:14px;border-top:1px solid #EFECE7">
+      <div style="display:flex;align-items:center;gap:11px;padding:8px;border-radius:12px">
+        <div style="width:40px;height:40px;border-radius:50%;background:#2E2C2A;color:#fff;display:flex;align-items:center;justify-content:center;font:600 14px 'Archivo';flex-shrink:0">MA</div>
+        <div style="flex:1;min-width:0">
+          <div style="font:600 14px/1.2 'Archivo';color:#262524;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mariana Alves</div>
+          <div style="font:400 12px/1.3 'Hanken Grotesk';color:#9A958D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Coordenadora de Obras</div>
+        </div>
+        <div title="Sair" style="width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9A958D;flex-shrink:0;transition:background .15s,color .15s" style-hover="background:#F4F2EE;color:#262524">
+          <span style="width:17px;height:17px;display:inline-flex">{{ icons.logout }}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header style="height:70px;flex-shrink:0;display:flex;align-items:center;gap:16px;padding:0 24px;background:#F4F3F1;border-bottom:1px solid #E7E4DF;z-index:20">
+      <div onClick="{{ openMenu }}" style="display:var(--ham,none);width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center;cursor:pointer;color:#3C3A37;flex-shrink:0" style-hover="background:#EBE8E3">
+        <span style="width:20px;height:20px;display:inline-flex">{{ icons.menu }}</span>
+      </div>
+      <div style="display:var(--greet,flex);flex-direction:column;gap:2px;min-width:0;flex-shrink:0;margin-right:6px">
+        <div style="font:600 15px/1.1 'Archivo';color:#262524;white-space:nowrap">{{ greeting }}</div>
+        <div style="font:400 12.5px/1 'Hanken Grotesk';color:#9A958D;white-space:nowrap">{{ today }}</div>
+      </div>
+      <div style="flex:1;max-width:520px;position:relative;display:flex;align-items:center">
+        <span style="position:absolute;left:14px;width:18px;height:18px;color:#A8A29A;display:inline-flex;pointer-events:none">{{ icons.search }}</span>
+        <input value="{{ query }}" onInput="{{ onSearch }}" placeholder="Buscar aplicativos, ferramentas e atalhos…" style="width:100%;height:43px;border:1px solid #E2DFD9;background:#fff;border-radius:11px;padding:0 14px 0 42px;font:400 14px 'Hanken Grotesk';color:#262524;outline:none;transition:border-color .15s,box-shadow .15s" style-focus="border-color:var(--accent,#AE3A23);box-shadow:0 0 0 3px rgba(174,58,35,.12)">
+      </div>
+      <div style="flex:1"></div>
+      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0">
+        <div title="Ajuda" style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6E6B67;transition:background .15s" style-hover="background:#EBE8E3;color:#262524">
+          <span style="width:20px;height:20px;display:inline-flex">{{ icons.help }}</span>
+        </div>
+        <div title="Notificações" style="position:relative;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6E6B67;transition:background .15s" style-hover="background:#EBE8E3;color:#262524">
+          <span style="width:20px;height:20px;display:inline-flex">{{ icons.bell }}</span>
+          <span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--accent,#AE3A23);border:1.5px solid #F4F3F1;animation:exPulse 2.4s ease-in-out infinite"></span>
+        </div>
+        <div style="width:1px;height:26px;background:#E2DFD9;margin:0 8px"></div>
+        <div style="width:38px;height:38px;border-radius:50%;background:#2E2C2A;color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo';cursor:pointer">MA</div>
+      </div>
+    </header>
+
+    <main style="flex:1;overflow-y:auto;padding:26px 24px 64px">
+      <div style="max-width:1180px;margin:0 auto">
+
+        <sc-if value="{{ bannerVisible }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border:1px solid #EAE7E2;border-left:4px solid var(--accent,#AE3A23);border-radius:14px;padding:22px 26px;display:flex;align-items:center;gap:26px">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:11px">
+                <span style="font:600 10.5px/1 'Archivo';letter-spacing:.12em;text-transform:uppercase;color:var(--accent,#AE3A23);background:rgba(174,58,35,.10);padding:5px 10px;border-radius:20px">Comunicado</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;font:500 12px 'Hanken Grotesk';color:#A8A29A">
+                  <span style="width:14px;height:14px;display:inline-flex">{{ icons.calendar }}</span>23 jun
+                </span>
+              </div>
+              <h2 style="margin:0 0 6px;font:600 19px/1.3 'Archivo';color:#262524;text-wrap:pretty">Nova Política de Segurança em Obras entra em vigor</h2>
+              <p style="margin:0;font:400 14px/1.5 'Hanken Grotesk';color:#7C776F;max-width:62ch;text-wrap:pretty">Treinamento NR-18 obrigatório disponível até 30/06. Confira as diretrizes atualizadas para todos os canteiros da Exto.</p>
+            </div>
+            <button style="flex-shrink:0;display:inline-flex;align-items:center;gap:9px;background:var(--accent,#AE3A23);color:#fff;border:none;border-radius:11px;padding:12px 20px;font:600 14px 'Hanken Grotesk';cursor:pointer;transition:filter .15s,transform .15s" style-hover="filter:brightness(.93);transform:translateY(-1px)">
+              Ler comunicado
+              <span style="width:17px;height:17px;display:inline-flex">{{ icons.arrow }}</span>
+            </button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showExtras }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <div style="margin-top:30px;margin-bottom:14px">
+              <h3 style="margin:0;font:600 13px/1 'Archivo';letter-spacing:.08em;text-transform:uppercase;color:#8A857E">Atalhos recentes</h3>
+            </div>
+            <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px">
+              <sc-for list="{{ recentApps }}" as="app" hint-placeholder-count="4">
+                <div onClick="{{ app.onOpen }}" style="flex:0 0 auto;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #EAE7E2;border-radius:12px;padding:11px 15px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s" style-hover="border-color:#D6D1C9;box-shadow:0 8px 20px -12px rgba(38,37,36,.2);transform:translateY(-2px)">
+                  <span style="width:19px;height:19px;display:inline-flex;color:#3C3A37">{{ app.icon }}</span>
+                  <span style="font:500 13.5px 'Hanken Grotesk';color:#33312E;white-space:nowrap">{{ app.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+
+            <div style="margin-top:30px;display:flex;align-items:baseline;gap:10px;margin-bottom:14px">
+              <h3 style="margin:0;font:600 13px/1 'Archivo';letter-spacing:.08em;text-transform:uppercase;color:#8A857E">Favoritos</h3>
+              <span style="font:500 12px 'Hanken Grotesk';color:#A8A29A">{{ favCount }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:var(--gap,16px)">
+              <sc-for list="{{ favApps }}" as="app" hint-placeholder-count="4">
+                <div onClick="{{ app.onOpen }}" style="position:relative;background:#fff;border:1px solid #EAE7E2;border-radius:16px;padding:var(--pad,18px);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#D6D1C9;box-shadow:0 12px 30px -14px rgba(38,37,36,.22);transform:translateY(-3px)">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px">
+                    <div style="width:46px;height:46px;border-radius:12px;background:#F4F2EE;display:flex;align-items:center;justify-content:center;color:#3C3A37">
+                      <span style="width:23px;height:23px;display:inline-flex">{{ app.icon }}</span>
+                    </div>
+                    <div onClick="{{ app.onFav }}" title="Remover dos favoritos" style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ app.starColor }};transition:background .15s" style-hover="background:#F4F2EE">
+                      <span style="width:17px;height:17px;display:inline-flex">{{ app.star }}</span>
+                    </div>
+                  </div>
+                  <div style="font:600 15.5px/1.2 'Archivo';color:#262524;margin-bottom:5px">{{ app.name }}</div>
+                  <div style="font:400 13px/1.45 'Hanken Grotesk';color:#7C776F;text-wrap:pretty">{{ app.desc }}</div>
+                  <sc-if value="{{ app.badge }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:13px;display:inline-flex;align-items:center;font:500 11.5px 'Hanken Grotesk';color:{{ app.badgeColor }};background:{{ app.badgeBg }};padding:4px 10px;border-radius:20px">{{ app.badge }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+          <section style="margin-top:34px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+              <h3 style="margin:0;font:600 13px/1 'Archivo';letter-spacing:.08em;text-transform:uppercase;color:#8A857E;white-space:nowrap">{{ g.label }}</h3>
+              <span style="height:1px;flex:1;background:#E7E4DF"></span>
+              <span style="font:500 12px 'Hanken Grotesk';color:#A8A29A;white-space:nowrap">{{ g.count }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:var(--gap,16px)">
+              <sc-for list="{{ g.apps }}" as="app" hint-placeholder-count="3">
+                <div onClick="{{ app.onOpen }}" style="position:relative;background:#fff;border:1px solid #EAE7E2;border-radius:16px;padding:var(--pad,18px);cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s" style-hover="border-color:#D6D1C9;box-shadow:0 12px 30px -14px rgba(38,37,36,.22);transform:translateY(-3px)">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px">
+                    <div style="width:46px;height:46px;border-radius:12px;background:#F4F2EE;display:flex;align-items:center;justify-content:center;color:#3C3A37">
+                      <span style="width:23px;height:23px;display:inline-flex">{{ app.icon }}</span>
+                    </div>
+                    <div onClick="{{ app.onFav }}" title="Favoritar" style="width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:{{ app.starColor }};transition:background .15s" style-hover="background:#F4F2EE">
+                      <span style="width:17px;height:17px;display:inline-flex">{{ app.star }}</span>
+                    </div>
+                  </div>
+                  <div style="font:600 15.5px/1.2 'Archivo';color:#262524;margin-bottom:5px">{{ app.name }}</div>
+                  <div style="font:400 13px/1.45 'Hanken Grotesk';color:#7C776F;text-wrap:pretty">{{ app.desc }}</div>
+                  <sc-if value="{{ app.badge }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:13px;display:inline-flex;align-items:center;font:500 11.5px 'Hanken Grotesk';color:{{ app.badgeColor }};background:{{ app.badgeBg }};padding:4px 10px;border-radius:20px">{{ app.badge }}</div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+
+        <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:80px 20px;color:#A8A29A">
+            <div style="width:54px;height:54px;border-radius:14px;background:#EDEAE5;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#B6B0A7">
+              <span style="width:26px;height:26px;display:inline-flex">{{ icons.search }}</span>
+            </div>
+            <div style="font:600 16px 'Archivo';color:#6E6B67;margin-bottom:5px">Nenhum aplicativo encontrado</div>
+            <div style="font:400 13.5px 'Hanken Grotesk'">Tente outro termo de busca ou categoria.</div>
+          </div>
+        </sc-if>
+
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#262524;color:#fff;padding:13px 22px;border-radius:30px;font:500 13.5px 'Hanken Grotesk';box-shadow:0 16px 36px -10px rgba(0,0,0,.45);z-index:60;display:flex;align-items:center;gap:11px;animation:exFloat .25s ease">
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--accent,#AE3A23);animation:exPulse 1s ease-in-out infinite"></span>
+      Abrindo {{ toast }}…
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#AE3A23&quot;,&quot;options&quot;:[&quot;#AE3A23&quot;,&quot;#2E2C2A&quot;,&quot;#2A5A8C&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;comfortable&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;showBanner&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { query:'', activeCat:'all', favs:['ponto','holerite','obras','reembolso'], menuOpen:false, isNarrow:false, toast:null };
+    this.rootRef = React.createRef();
+    this.onResize = this.onResize.bind(this);
+  }
+
+  icon(name){
+    const E = React.createElement;
+    const base = { viewBox:'0 0 24 24', fill:'none', stroke:'currentColor', strokeWidth:1.7, strokeLinecap:'round', strokeLinejoin:'round', width:'100%', height:'100%' };
+    const svg = (children, extra) => E('svg', Object.assign({}, base, extra||{}), children);
+    const P = (d,k) => E('path', {d, key:k});
+    const L = (x1,y1,x2,y2,k) => E('line', {x1,y1,x2,y2,key:k});
+    const C = (cx,cy,r,k,extra) => E('circle', Object.assign({cx,cy,r,key:k}, extra||{}));
+    const R = (x,y,w,h,rx,k) => E('rect', {x,y,width:w,height:h,rx:rx||0,key:k});
+    switch(name){
+      case 'home': return svg([P('M3.2 11 12 3.6 20.8 11','a'),P('M5.3 9.4V20.2h13.4V9.4','b'),P('M9.7 20.2v-5.4h4.6v5.4','c')]);
+      case 'users': return svg([C(9,8.2,3.1,'a'),P('M3.6 19.4a5.6 5.6 0 0 1 10.8 0','b'),P('M15.8 5.4a3 3 0 0 1 0 5.6','c'),P('M18.6 19.4a5.6 5.6 0 0 0-3-4.9','d')]);
+      case 'building': return svg([R(5,3,14,17.5,1.5,'a'),L(9.3,3,9.3,20.5,'b'),L(5,8,19,8,'c'),L(5,12.2,19,12.2,'d'),L(5,16.4,19,16.4,'e'),P('M11.2 20.5v-3h1.6v3','f')]);
+      case 'wallet': return svg([P('M4 8.2a2 2 0 0 1 2-2h11.2','a'),R(4,8,16.6,11,2,'b'),C(16.6,13.6,1.15,'c',{fill:'currentColor',stroke:'none'})]);
+      case 'lifebuoy': return svg([C(12,12,9,'a'),C(12,12,3.6,'b'),L(5,5,9.4,9.4,'c'),L(14.6,14.6,19,19,'d'),L(14.6,9.4,19,5,'e'),L(5,19,9.4,14.6,'f')]);
+      case 'folder': return svg([P('M3.5 7.6a1.6 1.6 0 0 1 1.6-1.6h3.8l2 2.3h7.5a1.6 1.6 0 0 1 1.6 1.6v8a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6z','a')]);
+      case 'clock': return svg([C(12,12,8.5,'a'),P('M12 7.2v5l3.4 2','b')]);
+      case 'receipt': return svg([P('M7 3.2h6.2L17.4 7V20a.8 .8 0 0 1-.8 .8H7a.8 .8 0 0 1-.8-.8V4a.8 .8 0 0 1 .8-.8Z','a'),P('M13 3.4V7.2h3.9','b'),L(9,12,15,12,'c'),L(9,15.4,15,15.4,'d'),L(9,8.6,11.4,8.6,'e')]);
+      case 'sun': return svg([C(12,12,3.7,'a'),L(12,3,12,5,'b'),L(12,19,12,21,'c'),L(3,12,5,12,'d'),L(19,12,21,12,'e'),L(5.6,5.6,7,7,'f'),L(17,17,18.4,18.4,'g'),L(18.4,5.6,17,7,'h'),L(7,17,5.6,18.4,'i')]);
+      case 'clipboard': return svg([R(5,4.2,14,16,2,'a'),R(8.8,2.4,6.4,3.6,1.2,'b'),L(9,11,15,11,'c'),L(9,14.6,15,14.6,'d'),L(9,18.2,12.6,18.2,'e')]);
+      case 'truck': return svg([P('M2.6 6.6h10.6v8.6H2.6z','a'),P('M13.2 9.4h3.8l2.8 2.8v3h-6.6z','b'),C(7.2,18,1.9,'c'),C(17,18,1.9,'d'),L(9.1,18,15.1,18,'e')]);
+      case 'cart': return svg([C(9.2,19.4,1.3,'a'),C(17.4,19.4,1.3,'b'),P('M2.6 4.6h2l2.1 10.5a1 1 0 0 0 1 .8h8.3a1 1 0 0 0 1-.78L19.6 7.6H6','c')]);
+      case 'search': return svg([C(11,11,6.6,'a'),L(16.2,16.2,20.6,20.6,'b')]);
+      case 'bell': return svg([P('M6.2 9.6a5.8 5.8 0 0 1 11.6 0c0 4.4 1.8 5.7 1.8 5.7H4.4S6.2 14 6.2 9.6Z','a'),P('M10.2 19.4a2 2 0 0 0 3.6 0','b')]);
+      case 'help': return svg([C(12,12,9,'a'),P('M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.9 .4-1.2 1-1.2 1.9','b'),C(12,16.6,0.55,'c',{fill:'currentColor',stroke:'none'})]);
+      case 'menu': return svg([L(4,7,20,7,'a'),L(4,12,20,12,'b'),L(4,17,20,17,'c')]);
+      case 'close': return svg([L(6.5,6.5,17.5,17.5,'a'),L(17.5,6.5,6.5,17.5,'b')]);
+      case 'logout': return svg([P('M9.5 4.5H6A1.5 1.5 0 0 0 4.5 6v12A1.5 1.5 0 0 0 6 19.5h3.5','a'),P('M15.5 16.5 20 12l-4.5-4.5','b'),L(20,12,9.5,12,'c')]);
+      case 'arrow': return svg([L(4.5,12,18.5,12,'a'),P('M12.5 6 18.5 12 12.5 18','b')]);
+      case 'calendar': return svg([R(4,5,16,16,2.5,'a'),L(4,9.2,20,9.2,'b'),L(8.2,3,8.2,6.2,'c'),L(15.8,3,15.8,6.2,'d')]);
+      case 'star': return svg([P('M12 3.6l2.55 5.17 5.7 .83-4.12 4.02 .97 5.68L12 16.62 6.9 19.3l .97-5.68L3.75 9.6l5.7-.83z','a')]);
+      case 'starFill': return svg([P('M12 3.6l2.55 5.17 5.7 .83-4.12 4.02 .97 5.68L12 16.62 6.9 19.3l .97-5.68L3.75 9.6l5.7-.83z','a')], {fill:'currentColor', stroke:'none'});
+      default: return null;
+    }
+  }
+
+  onResize(){
+    const n = window.innerWidth <= 860;
+    if(n !== this.state.isNarrow) this.setState({ isNarrow:n });
+  }
+  componentDidMount(){ this.onResize(); window.addEventListener('resize', this.onResize); this.syncVars(); }
+  componentDidUpdate(){ this.syncVars(); }
+  componentWillUnmount(){ window.removeEventListener('resize', this.onResize); if(this._t) clearTimeout(this._t); }
+
+  syncVars(){
+    const r = this.rootRef.current; if(!r) return;
+    const accent = this.props.accentColor || '#AE3A23';
+    const compact = this.props.density === 'compact';
+    const { isNarrow, menuOpen } = this.state;
+    const set = (k,v) => r.style.setProperty(k,v);
+    set('--accent', accent);
+    set('--pad', compact ? '14px' : '18px');
+    set('--gap', compact ? '12px' : '16px');
+    set('--sbpos', isNarrow ? 'fixed' : 'relative');
+    set('--sbx', (isNarrow && !menuOpen) ? '-110%' : '0');
+    set('--bd-disp', (isNarrow && menuOpen) ? 'block' : 'none');
+    set('--ham', isNarrow ? 'flex' : 'none');
+    set('--greet', isNarrow ? 'none' : 'flex');
+  }
+
+  setCat(id){ this.setState({ activeCat:id, menuOpen:false }); }
+  toggleFav(id){ this.setState(s => ({ favs: s.favs.includes(id) ? s.favs.filter(f=>f!==id) : [...s.favs, id] })); }
+  openApp(name){ if(this._t) clearTimeout(this._t); this.setState({ toast:name }); this._t = setTimeout(()=>this.setState({ toast:null }), 2200); }
+
+  renderVals(){
+    const q = (this.state.query||'').trim().toLowerCase();
+    const activeCat = this.state.activeCat;
+    const favs = this.state.favs;
+    const accent = this.props.accentColor || '#AE3A23';
+    const catLabels = { rh:'RH & Pessoas', obras:'Obras & Operações', fin:'Financeiro', ti:'Suporte & TI' };
+    const iconFor = { ponto:'clock', holerite:'receipt', ferias:'sun', obras:'building', diario:'clipboard', frota:'truck', reembolso:'wallet', compras:'cart', chamados:'lifebuoy', ged:'folder' };
+    const base = [
+      { id:'ponto', cat:'rh', name:'Ponto Digital', desc:'Registre entradas, saídas e justifique ausências.' },
+      { id:'holerite', cat:'rh', name:'Holerite', desc:'Contracheques, informes de rendimento e 13º.', badge:'Novo informe', bk:'accent' },
+      { id:'ferias', cat:'rh', name:'Férias & Benefícios', desc:'Solicite férias e gerencie seus benefícios.' },
+      { id:'obras', cat:'obras', name:'Acompanhamento de Obras', desc:'Cronograma, medições e avanço físico das obras.', badge:'Atualizado hoje', bk:'ok' },
+      { id:'diario', cat:'obras', name:'Diário de Obra', desc:'Registros diários, clima e efetivo em campo.' },
+      { id:'frota', cat:'obras', name:'Frota & Veículos', desc:'Reserve veículos e acompanhe manutenções.' },
+      { id:'reembolso', cat:'fin', name:'Reembolsos', desc:'Lance despesas e adiantamentos de viagem.', badge:'2 em análise', bk:'warn' },
+      { id:'compras', cat:'fin', name:'Compras & Suprimentos', desc:'Requisições, cotações e ordens de compra.' },
+      { id:'chamados', cat:'ti', name:'Chamados TI', desc:'Abra e acompanhe tickets de suporte técnico.', badge:'1 aberto', bk:'accent' },
+      { id:'ged', cat:'ti', name:'Documentos (GED)', desc:'Contratos, projetos e arquivos da empresa.' }
+    ];
+    const badgeStyle = { ok:{c:'#2F7D5B',b:'rgba(47,125,91,.10)'}, warn:{c:'#9A6A12',b:'rgba(154,106,18,.12)'}, accent:{c:accent,b:'rgba(174,58,35,.10)'} };
+    const enrich = a => {
+      const isFav = favs.includes(a.id);
+      const bs = a.bk ? badgeStyle[a.bk] : null;
+      return Object.assign({}, a, {
+        icon: this.icon(iconFor[a.id]),
+        isFav,
+        star: this.icon(isFav ? 'starFill' : 'star'),
+        starColor: isFav ? accent : '#CBC6BE',
+        onOpen: () => this.openApp(a.name),
+        onFav: (e) => { e.stopPropagation(); this.toggleFav(a.id); },
+        badgeColor: bs ? bs.c : '',
+        badgeBg: bs ? bs.b : ''
+      });
+    };
+    const all = base.map(enrich);
+    const byId = {}; all.forEach(a => byId[a.id] = a);
+    const match = a => q === '' || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+    const order = ['rh','obras','fin','ti'];
+    const groups = order.map(cat => {
+      const apps = all.filter(a => a.cat === cat && (activeCat === 'all' || activeCat === cat) && match(a));
+      return { cat, label: catLabels[cat], apps, count: apps.length + (apps.length === 1 ? ' app' : ' apps') };
+    }).filter(g => g.apps.length > 0);
+
+    const showExtras = q === '' && activeCat === 'all';
+    const bannerVisible = showExtras && (this.props.showBanner !== false);
+    const favApps = all.filter(a => favs.includes(a.id));
+    const recentApps = ['ponto','obras','holerite','chamados'].map(id => byId[id]).filter(Boolean);
+
+    const h = new Date().getHours();
+    const greet = h < 12 ? 'Bom dia' : (h < 18 ? 'Boa tarde' : 'Boa noite');
+    let today = new Date().toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' });
+    today = today.charAt(0).toUpperCase() + today.slice(1);
+
+    const navItem = (id,label,ic) => {
+      const active = activeCat === id;
+      return { id, label, icon: this.icon(ic), bg: active ? 'rgba(174,58,35,.08)' : 'transparent', fg: active ? '#262524' : '#6E6B67', icColor: active ? accent : '#9C978F', onClick: () => this.setCat(id) };
+    };
+    const navMenu = [ navItem('all','Início','home') ];
+    const navCats = [ navItem('rh','RH & Pessoas','users'), navItem('obras','Obras & Operações','building'), navItem('fin','Financeiro','wallet'), navItem('ti','Suporte & TI','lifebuoy') ];
+
+    const icons = { search:this.icon('search'), bell:this.icon('bell'), help:this.icon('help'), menu:this.icon('menu'), close:this.icon('close'), logout:this.icon('logout'), arrow:this.icon('arrow'), calendar:this.icon('calendar') };
+
+    return {
+      rootRef: this.rootRef,
+      query: this.state.query,
+      onSearch: (e) => this.setState({ query: e.target.value }),
+      groups, showExtras, bannerVisible, favApps, recentApps,
+      isEmpty: groups.length === 0,
+      greeting: greet + ', Mariana', today,
+      favCount: favApps.length + (favApps.length === 1 ? ' aplicativo' : ' aplicativos'),
+      navMenu, navCats, icons,
+      openMenu: () => this.setState({ menuOpen:true }),
+      closeMenu: () => this.setState({ menuOpen:false }),
+      toast: this.state.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
